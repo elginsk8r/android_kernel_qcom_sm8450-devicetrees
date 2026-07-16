@@ -1,0 +1,104 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-FileCopyrightText: The LineageOS Project
+
+#include "cape-sde-display.dtsi"
+
+&battery_charger {
+	qcom,display-panels = <&dsi_e667_everdisplay_amoled_cmd>;
+};
+
+&dsi_e667_everdisplay_amoled_cmd {
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_ingot>;
+	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
+	qcom,mdss-dsi-bl-min-level = <1>;
+	qcom,mdss-dsi-bl-max-level = <4095>;
+	qcom,mdss-dsi-bl-inverted-dbv;
+	qcom,mdss-brightness-max-level = <4095>;
+	qcom,mdss-brightness-default-level = <1470>;
+	qcom,platform-reset-gpio = <&tlmm 0 0>;
+};
+
+&mdss_mdp {
+	connectors = <&sde_dsi &smmu_sde_unsec &smmu_sde_sec &sde_wb &sde_rscc &sde_dp>;
+};
+
+&pm8350b_amoled_ecm {
+	display-panels = <&dsi_e667_everdisplay_amoled_cmd>;
+};
+
+&qupv3_se4_i2c {
+	touchscreen@38 {
+		panel = <&dsi_e667_everdisplay_amoled_cmd>;
+	};
+};
+
+&sde_dsi {
+	ibb-supply = <&ibb_vreg>;
+	lab-supply = <&ab_vreg>;
+	vci-supply = <&L13C>;
+	vddio-supply = <&L12C>;
+
+	qcom,dsi-ctrl = <&mdss_dsi0>;
+	qcom,dsi-default-panel = <&dsi_e667_everdisplay_amoled_cmd>;
+	qcom,dsi-phy = <&mdss_dsi_phy0>;
+};
+
+&sde_dsi1 {
+	status = "disabled";
+};
+
+&mdss_dsi1 {
+	status = "disabled";
+};
+
+&mdss_dsi_phy1 {
+	status = "disabled";
+};
+
+&soc {
+	dsi_panel_pwr_supply_ingot: dsi-panel-pwr-supply-ingot {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		qcom,panel-supply-entry@0 {
+			reg = <0>;
+			qcom,supply-name = "vddio";
+			qcom,supply-min-voltage = <1800000>;
+			qcom,supply-max-voltage = <1800000>;
+			qcom,supply-enable-load = <200000>;
+			qcom,supply-disable-load = <80>;
+			qcom,supply-post-on-sleep = <1>;
+		};
+
+		qcom,panel-supply-entry@1 {
+			reg = <1>;
+			qcom,supply-name = "vci";
+			qcom,supply-min-voltage = <3300000>;
+			qcom,supply-max-voltage = <3300000>;
+			qcom,supply-enable-load = <10000>;
+			qcom,supply-disable-load = <0>;
+			qcom,supply-post-on-sleep = <0>;
+			qcom,supply-post-off-sleep = <1>;
+		};
+
+		qcom,panel-supply-entry@2 {
+			reg = <2>;
+			qcom,supply-name = "lab";
+			qcom,supply-min-voltage = <4600000>;
+			qcom,supply-max-voltage = <5200000>;
+			qcom,supply-enable-load = <0>;
+			qcom,supply-disable-load = <0>;
+		};
+
+		qcom,panel-supply-entry@3 {
+			reg = <3>;
+			qcom,supply-name = "ibb";
+			qcom,supply-min-voltage = <4600000>;
+			qcom,supply-max-voltage = <6600000>;
+			qcom,supply-enable-load = <0>;
+			qcom,supply-disable-load = <0>;
+			qcom,supply-post-on-sleep = <0>;
+			qcom,supply-pre-off-sleep = <2>;
+		};
+	};
+};
