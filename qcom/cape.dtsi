@@ -2975,7 +2975,8 @@
 
 &qupv3_se5_i2c {
 	status = "ok";
-	nq@64 {
+
+	rtc6226: nq@64 {
 		compatible = "rtc6226";
 		reg = <0x64>;
 		fmint-gpio = <&tlmm 44 0>;

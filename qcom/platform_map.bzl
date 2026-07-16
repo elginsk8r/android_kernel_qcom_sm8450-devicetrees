@@ -599,7 +599,7 @@ _platform_map = {
             {"name": "cape.dtb"},
         ],
         "dtbo_list": [
-            {"name": "cape-qrd-pm8010-overlay.dtbo"},
+            {"name": "cape-ingot-overlay.dtbo"},
         ],
     },
 }
