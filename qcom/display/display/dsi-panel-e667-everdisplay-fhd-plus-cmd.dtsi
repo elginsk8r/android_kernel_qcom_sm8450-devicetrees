@@ -97,7 +97,8 @@
 					39 01 00 00 00 00 02 6D 01
 					39 01 00 00 00 00 02 6F 02
 					39 01 00 00 00 00 03 F0 AA 10          /*setting ELVSS*/
-					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 1D 22 00 00 4E 23 50 51 00 00 03 03    /*setting ELVSS*/
+					/* ELVSS -3.725 V; p10 is the code sent at sleep-out */
+					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 17 1C 00 00 4E 23 50 51 00 00 03 03    /*setting ELVSS*/
 					39 01 00 00 00 00 03 F0 AA 12          /*low voltage protection begin*/
 					39 01 00 00 00 00 05 C7 2F 73 32 74
 					39 01 00 00 00 00 03 F0 AA 15
@@ -114,15 +115,38 @@
 					05 01 00 00 11 00 02 29 00
 				];
 
+				qcom,mdss-dsi-post-panel-on-command = [
+					39 01 00 00 00 00 03 F0 AA 10
+					/* ELVSS -3.725 V */
+					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 17 23 00 00 4E 23 50 51 00 00 03 03
+					39 01 00 00 00 00 03 F0 AA 14
+					/* 90 and 120 Hz grey level slots */
+					39 01 00 00 00 00 0D BC 10 00 00 0A 11 11 44 15 44 12 44 00
+					39 01 00 00 00 00 03 F0 AA 13
+					/* 90 Hz per-breakpoint shape words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D CF 02 1F 02 1A 02 25 02 2C 02 2F 02 2F
+					/* 90 Hz per-breakpoint level words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D D0 04 63 03 EF 03 ED 03 E1 02 E0 02 E0
+					/* 120 Hz per-breakpoint shape words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D D4 02 1F 02 1F 02 1F 02 22 02 25 02 25
+					/* 120 Hz per-breakpoint level words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D D5 04 3B 03 CB 03 D3 03 C8 02 CE 02 CE
+					39 01 00 00 00 00 03 F0 AA 00];
+
 				qcom,mdss-dsi-off-command = [
 					05 01 00 00 11 00 02 28 00
 					05 01 00 00 09 00 02 10 00];
 
 				qcom,mdss-dsi-timing-switch-command = [
+					39 01 00 00 00 00 03 F0 AA 10
+					/* ELVSS -3.725 V */
+					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 17 23 00 00 4E 23 50 51 00 00 03 03
+					39 01 00 00 00 00 03 F0 AA 00
 					39 01 00 00 30 00 02 6C 02];/*120HZ*/
 				qcom,mdss-dsi-timing-switch-command-state = "dsi_lp_mode";
 
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-post-panel-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
 
 				qcom,mdss-dsi-h-sync-pulse = <0>;
@@ -195,7 +219,8 @@
 					39 01 00 00 00 00 02 6D 01
 					39 01 00 00 00 00 02 6F 02
 					39 01 00 00 00 00 03 F0 AA 10          /*setting ELVSS*/
-					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 1D 22 00 00 4E 23 50 51 00 00 03 03     /*setting ELVSS*/
+					/* ELVSS -3.725 V; p10 is the code sent at sleep-out */
+					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 17 1C 00 00 4E 23 50 51 00 00 03 03     /*setting ELVSS*/
 					39 01 00 00 00 00 03 F0 AA 12          /*low voltage protection begin*/
 					39 01 00 00 00 00 05 C7 2F 73 32 74
 					39 01 00 00 00 00 03 F0 AA 15
@@ -212,16 +237,39 @@
 					05 01 00 00 17 00 02 29 00
 				];
 
+				qcom,mdss-dsi-post-panel-on-command = [
+					39 01 00 00 00 00 03 F0 AA 10
+					/* ELVSS -3.725 V */
+					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 17 23 00 00 4E 23 50 51 00 00 03 03
+					39 01 00 00 00 00 03 F0 AA 14
+					/* 90 and 120 Hz grey level slots */
+					39 01 00 00 00 00 0D BC 10 00 00 0A 11 11 44 15 44 12 44 00
+					39 01 00 00 00 00 03 F0 AA 13
+					/* 90 Hz per-breakpoint shape words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D CF 02 1F 02 1A 02 25 02 2C 02 2F 02 2F
+					/* 90 Hz per-breakpoint level words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D D0 04 63 03 EF 03 ED 03 E1 02 E0 02 E0
+					/* 120 Hz per-breakpoint shape words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D D4 02 1F 02 1F 02 1F 02 22 02 25 02 25
+					/* 120 Hz per-breakpoint level words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D D5 04 3B 03 CB 03 D3 03 C8 02 CE 02 CE
+					39 01 00 00 00 00 03 F0 AA 00];
+
 				qcom,mdss-dsi-off-command = [
 					05 01 00 00 17 00 02 28 00
 					05 01 00 00 0C 00 02 10 00];
 
 				qcom,mdss-dsi-timing-switch-command = [
+					39 01 00 00 00 00 03 F0 AA 10
+					/* ELVSS -3.725 V */
+					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 17 23 00 00 4E 23 50 51 00 00 03 03
+					39 01 00 00 00 00 03 F0 AA 00
 					39 01 00 00 30 00 02 6C 01];/*90hz*/
 
 				qcom,mdss-dsi-timing-switch-command-state = "dsi_lp_mode";
 
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-post-panel-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
 				qcom,mdss-dsi-h-sync-pulse = <0>;
 				qcom,compression-mode = "dsc";
@@ -293,6 +341,7 @@
 					39 01 00 00 00 00 02 6D 01
 					39 01 00 00 00 00 02 6F 02
 					39 01 00 00 00 00 03 F0 AA 10          /*setting ELVSS*/
+					/* ELVSS -3.125 V; p10 is the code sent at sleep-out */
 					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 1D 22 00 00 4E 23 50 51 00 00 03 03    /*setting ELVSS*/
 					39 01 00 00 00 00 03 F0 AA 12          /*low voltage protection begin*/
 					39 01 00 00 00 00 05 C7 2F 73 32 74
@@ -310,15 +359,38 @@
 					05 01 00 00 22 00 02 29 00
 				];
 
+				qcom,mdss-dsi-post-panel-on-command = [
+					39 01 00 00 00 00 03 F0 AA 10
+					/* ELVSS -3.125 V */
+					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 1D 23 00 00 4E 23 50 51 00 00 03 03
+					39 01 00 00 00 00 03 F0 AA 14
+					/* 90 and 120 Hz grey level slots */
+					39 01 00 00 00 00 0D BC 10 00 00 0A 11 11 44 15 44 12 44 00
+					39 01 00 00 00 00 03 F0 AA 13
+					/* 90 Hz per-breakpoint shape words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D CF 02 1F 02 1A 02 25 02 2C 02 2F 02 2F
+					/* 90 Hz per-breakpoint level words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D D0 04 63 03 EF 03 ED 03 E1 02 E0 02 E0
+					/* 120 Hz per-breakpoint shape words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D D4 02 1F 02 1F 02 1F 02 22 02 25 02 25
+					/* 120 Hz per-breakpoint level words (DBV 1, 286, 949, 1752, 3515, 4095) */
+					39 01 00 00 00 00 0D D5 04 3B 03 CB 03 D3 03 C8 02 CE 02 CE
+					39 01 00 00 00 00 03 F0 AA 00];
+
 				qcom,mdss-dsi-off-command = [
 					05 01 00 00 22 00 02 28 00
 					05 01 00 00 11 00 02 10 00];
 
 				qcom,mdss-dsi-timing-switch-command = [
+					39 01 00 00 00 00 03 F0 AA 10
+					/* ELVSS -3.125 V */
+					39 01 00 00 00 00 15 D0 84 13 10 20 20 00 35 4E 1D 23 00 00 4E 23 50 51 00 00 03 03
+					39 01 00 00 00 00 03 F0 AA 00
 					39 01 00 00 30 00 02 6C 00]; /*60hz*/
 				qcom,mdss-dsi-timing-switch-command-state = "dsi_lp_mode";
 
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-post-panel-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
 				qcom,mdss-dsi-h-sync-pulse = <0>;
 				qcom,compression-mode = "dsc";
