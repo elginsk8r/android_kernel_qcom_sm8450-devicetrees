@@ -513,52 +513,6 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 		status = "ok";
-		ngd@1 {
-			reg = <1>;
-			#address-cells = <1>;
-			#size-cells = <1>;
-
-			/* slimbus child nodes */
-			slimbus: btfmslim-driver {
-				compatible = "slim217,221";
-				reg = <1 0>;
-			};
-		};
-	};
-
-	bluetooth: bt_qca6490 {
-		compatible = "qcom,qca6490";
-		pinctrl-names = "default";
-		pinctrl-0 = <&bt_en_sleep>;
-		qcom,wl-reset-gpio = <&tlmm 80 0>; /* WL_CTRL */
-		qcom,bt-reset-gpio = <&tlmm 81 0>; /* BT_EN */
-		qcom,bt-sw-ctrl-gpio = <&tlmm 82 0>; /* SW_CTRL */
-		qcom,xo-clk-gpio = <&tlmm 204 0>; /* XO */
-		qcom,qmp = <&aoss_qmp>;
-		qcom,vreg_ipa="s3e";
-
-		qcom,bt-vdd-io-supply = <&S10B>;  /* IO */
-		qcom,bt-vdd-aon-supply = <&S11B>;
-		qcom,bt-vdd-dig-supply = <&S11B>; /* BT_CX_MX */
-		qcom,bt-vdd-rfacmn-supply = <&S11B>;
-		qcom,bt-vdd-rfa-0p8-supply = <&S11B>;
-		qcom,bt-vdd-rfa1-supply = <&S1C>; /* RFA 1p7 */
-		qcom,bt-vdd-rfa2-supply = <&S12B>; /* RFA 1p2 */
-		qcom,bt-vdd-asd-supply = <&L7E>;
-
-		/* Max Voltages are derived from the buck Max Voltage */
-		qcom,bt-vdd-io-config = <1800000 1800000 0 1>;
-		qcom,bt-vdd-aon-config = <966000 1170000 0 1>;
-		qcom,bt-vdd-dig-config = <966000 1170000 0 1>;
-		qcom,bt-vdd-rfacmn-config  = <966000 1170000 0 1>;
-		qcom,bt-vdd-rfa-0p8-config  = <966000 1170000 0 1>;
-		qcom,bt-vdd-rfa1-config = <1900000 2040000 0 1>;
-		qcom,bt-vdd-rfa2-config = <1350000 2024000 0 1>;
-		qcom,bt-vdd-asd-config = <2800000 2800000 0 1>;
-
-		/* This read as part of ipa */
-		qcom,vreg_ipa-supply=<&S3E>;
-		qcom,vreg_ipa-config= <2200000 2200000 0 1>;
 	};
 
 	intc: interrupt-controller@17100000 {
@@ -2583,155 +2537,6 @@
 		qcom,rproc-handle = <&slpi_pas>;
 	};
 
-	qcom,msm_gsi {
-		compatible = "qcom,msm_gsi";
-	};
-
-	qcom,rmnet-ipa {
-		compatible = "qcom,rmnet-ipa3";
-		qcom,rmnet-ipa-ssr;
-		qcom,ipa-platform-type-msm;
-		qcom,ipa-advertise-sg-support;
-		qcom,ipa-napi-enable;
-	};
-
-	qcom,ipa_fws {
-		compatible = "qcom,pil-tz-generic";
-		qcom,pas-id = <0xf>;
-		qcom,firmware-name = "ipa_fws";
-		qcom,pil-force-shutdown;
-		status = "disabled";
-	};
-
-	ipa_hw: qcom,ipa@3e00000 {
-		compatible = "qcom,ipa";
-		reg =
-			<0x3e00000 0x84000>,
-			<0x3e04000 0xfc000>;
-		reg-names = "ipa-base", "gsi-base";
-		pas-ids = <0xf>;
-		firmware-names = "ipa_fws";
-		memory-regions = <&ipa_gsi_mem>;
-		qcom,ipa-cfg-offset = <0x0140000>;
-		interrupts =
-			<0 654 IRQ_TYPE_LEVEL_HIGH>,
-			<0 432 IRQ_TYPE_LEVEL_HIGH>;
-		interrupt-names = "ipa-irq", "gsi-irq";
-		qcom,ipa-hw-ver = <22>; /* IPA core version = IPAv5.1 */
-		qcom,ipa-hw-mode = <0>;
-		qcom,platform-type = <1>; /* MSM platform */
-		qcom,ee = <0>;
-		qcom,entire-ipa-block-size = <0x200000>;
-		qcom,use-ipa-tethering-bridge;
-		qcom,modem-cfg-emb-pipe-flt;
-		qcom,ipa-wdi3-over-gsi;
-		qcom,arm-smmu;
-		qcom,smmu-fast-map;
-		qcom,use-64-bit-dma-mask;
-		qcom,ipa-endp-delay-wa-v2;
-		qcom,ipa-ulso-wa;
-		qcom,lan-rx-napi;
-		qcom,tx-napi;
-		qcom,tx-poll;
-		qcom,wan-use-skb-page;
-		qcom,rmnet-ctl-enable;
-		qcom,rmnet-ll-enable;
-		qcom,ipa-uc-holb-monitor;
-		qcom,ipa-holb-monitor-poll-period = <5>;
-		qcom,ipa-holb-monitor-max-cnt-wlan = <10>;
-		qcom,ipa-holb-monitor-max-cnt-usb = <10>;
-		qcom,ipa-holb-monitor-max-cnt-11ad = <10>;
-		qcom,register-collection-on-crash;
-		qcom,testbus-collection-on-crash;
-		qcom,non-tn-collection-on-crash;
-		qcom,tx-wrapper-cache-max-size = <400>;
-		qcom,ipa-gpi-event-rp-ddr;
-		qcom,ulso-supported;
-		qcom,ulso-ip-id-min-linux-val = <0>;
-		qcom,ulso-ip-id-max-linux-val = <0xffff>;
-		qcom,ulso-ip-id-min-windows-val = <0>;
-		qcom,ulso-ip-id-max-windows-val = <0x7fff>;
-		qcom,max_num_smmu_cb = <4>;
-		clock-names = "core_clk";
-		clocks = <&clock_rpmh RPMH_IPA_CLK>;
-		qcom,interconnect,num-cases = <5>;
-		qcom,interconnect,num-paths = <3>;
-		interconnects = <&aggre2_noc MASTER_IPA &gem_noc SLAVE_LLCC>,
-			<&mc_virt MASTER_LLCC &mc_virt SLAVE_EBI1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_IPA_CFG>;
-		interconnect-names = "ipa_to_llcc", "llcc_to_ebi1", "appss_to_ipa";
-		/* No vote */
-		qcom,no-vote =
-		<0 0 0 0 0 0>;
-
-		/* SVS2 */
-		qcom,svs2 =
-		<590000 0 590000 1900000 0 76800>;
-
-		/* SVS */
-		qcom,svs =
-		<1200000 0 1200000 2800000 0 150000>;
-
-		/* NOMINAL */
-		qcom,nominal =
-		<2400000 0 2400000 5500000 0 400000>;
-
-		/* TURBO */
-		qcom,turbo =
-		<3600000 0 3600000 5500000 0 400000>;
-
-		qcom,bus-vector-names = "MIN", "SVS2", "SVS", "NOMINAL",
-			"TURBO";
-		qcom,throughput-threshold = <2000 4000 8000>;
-		qcom,scaling-exceptions = <>;
-
-		/* smp2p information */
-		qcom,smp2p_map_ipa_1_out {
-			compatible = "qcom,smp2p-map-ipa-1-out";
-			qcom,smem-states = <&smp2p_ipa_1_out 0>;
-			qcom,smem-state-names = "ipa-smp2p-out";
-		};
-
-		qcom,smp2p_map_ipa_1_in {
-			compatible = "qcom,smp2p-map-ipa-1-in";
-			interrupts-extended = <&smp2p_ipa_1_in 0 0>;
-			interrupt-names = "ipa-smp2p-in";
-		};
-
-		ipa_smmu_ap: ipa_smmu_ap {
-			compatible = "qcom,ipa-smmu-ap-cb";
-			iommus = <&apps_smmu 0x5c0 0x0>;
-			qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
-			qcom,additional-mapping =
-				/* modem tables in IMEM */
-				<0x146A8000 0x146A8000 0x2000>;
-			qcom,iommu-dma = "atomic";
-			dma-coherent;
-			qcom,ipa-q6-smem-size = <36864>;
-		};
-
-		ipa_smmu_wlan: ipa_smmu_wlan {
-			compatible = "qcom,ipa-smmu-wlan-cb";
-			iommus = <&apps_smmu 0x5c1 0x0>;
-			qcom,iommu-dma = "atomic";
-		};
-
-		ipa_smmu_uc: ipa_smmu_uc {
-			compatible = "qcom,ipa-smmu-uc-cb";
-			iommus = <&apps_smmu 0x5c2 0x0>;
-			qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
-			qcom,iommu-dma = "atomic";
-		};
-
-		ipa_smmu_11ad: ipa_smmu_11ad {
-			compatible = "qcom,ipa-smmu-11ad-cb";
-			iommus = <&apps_smmu 0x5c3 0x0>;
-			dma-coherent;
-			qcom,shared-cb;
-			qcom,iommu-group = <>;
-		};
-	};
-
 	qcom,gh_vm_loader_sec@e0b00000 {
 		compatible = "qcom,gh-vm-loader-sec";
 		qcom,pas-id = <28>;
@@ -2837,91 +2642,7 @@
 		restrict-access;
 	};
 
-	wlan: qcom,cnss-qca6490@b0000000 {
-		compatible = "qcom,cnss-qca6490";
-		reg = <0xb0000000 0x10000>;
-		reg-names = "smmu_iova_ipa";
-		wlan-en-gpio = <&tlmm 80 0>;
-		qcom,bt-en-gpio = <&tlmm 81 0>;
-		qcom,sw-ctrl-gpio = <&tlmm 82 0>;
-		pinctrl-names = "wlan_en_active", "wlan_en_sleep";
-		pinctrl-0 = <&cnss_wlan_en_active>;
-		pinctrl-1 = <&cnss_wlan_en_sleep>;
-		qcom,wlan;
-		qcom,wlan-rc-num = <0>;
-		qcom,wlan-ramdump-dynamic = <0x420000>;
-		qcom,wlan-cbc-enabled;
-		use-pm-domain;
-		cnss-enable-self-recovery;
-		qcom,same-dt-multi-dev;
-		qcom,qmp = <&aoss_qmp>;
-		qcom,vreg_ipa="s3e";
-		qcom,xo-clk-gpio = <&tlmm 204 0>;
-
-		vdd-wlan-aon-supply = <&S2E>;
-		qcom,vdd-wlan-aon-config = <1012000 1040000 0 0 1>;
-		vdd-wlan-dig-supply = <&S11B>;
-		qcom,vdd-wlan-dig-config = <966000 1170000 0 0 1>;
-		vdd-wlan-io-supply = <&S10B>;
-		qcom,vdd-wlan-io-config = <1800000 1800000 0 0 1>;
-		vdd-wlan-rfa1-supply = <&S1C>;
-		qcom,vdd-wlan-rfa1-config = <1900000 2024000 0 0 1>;
-		vdd-wlan-rfa2-supply = <&S12B>;
-		qcom,vdd-wlan-rfa2-config = <1350000 2040000 0 0 1>;
-		wlan-ant-switch-supply = <&L7E>;
-		qcom,wlan-ant-switch-config = <2800000 2800000 0 0 1>;
-		vdd-wlan-ipa-supply = <&S3E>;
-		qcom,vdd-wlan-ipa-config = <2200000 2200000 0 0 0>;
-
-		interconnects =
-		<&pcie_noc MASTER_PCIE_0 &pcie_noc SLAVE_ANOC_PCIE_GEM_NOC>,
-		<&gem_noc MASTER_ANOC_PCIE_GEM_NOC &mc_virt SLAVE_EBI1>;
-		interconnect-names = "pcie_to_memnoc", "memnoc_to_ddr";
-
-
-		qcom,icc-path-count = <2>;
-		qcom,bus-bw-cfg-count = <9>;
-		qcom,bus-bw-cfg =
-		/** ICC Path 1 **/
-		<0 0>, /* no vote */
-		/* idle: 0-18 Mbps snoc/anoc: 100 Mhz ddr: 451.2 MHz */
-		<2250 1600000>,
-		/* low: 18-60 Mbps snoc/anoc: 100 Mhz ddr: 451.2 MHz */
-		<7500 1600000>,
-		/* medium: 60-240 Mbps snoc/anoc: 100 Mhz ddr: 451.2 MHz */
-		<30000 1600000>,
-		/* high: 240-1200 Mbps snoc/anoc: 100 Mhz ddr: 451.2 MHz */
-		<100000 1600000>,
-		/* very high: > 1200 Mbps snoc/anoc: 403 Mhz ddr: 1555 MHz */
-		<175000 6448000>,
-		/* ultra high: DBS mode snoc/anoc: 403 Mhz ddr: 2092 MHz */
-		<175000 6448000>,
-		/* super high: DBS mode snoc/anoc: 533 Mhz ddr: 3.2GHz */
-		<175000 8528000>,
-		/* low (latency critical): 18-60 Mbps snoc/anoc: 200 Mhz
-		 * ddr: 547.2 MHz
-		 */
-		<7500 3200000>,
-
-		/** ICC Path 2 **/
-		<0 0>,
-		/* ddr: 451.2 MHz */
-		<2250 1804800>,
-		/* ddr: 451.2 MHz */
-		<7500 1804800>,
-		/* ddr: 451.2 MHz */
-		<30000 1804800>,
-		/* ddr: 451.2 MHz */
-		<100000 1804800>,
-		/* ddr: 1555 MHz */
-		<175000 6220800>,
-		/* ddr: 2092 MHz */
-		<175000 8368000>,
-		/* ddr: 3.2 GHz */
-		<175000 12800000>,
-		/* ddr: 547.2 MHz */
-		<7500 2188800>;
-	};
+	msm_gpu: qcom,kgsl-3d0@3d00000 { };
 
 	hyp_core_ctl: qcom,hyp-core-ctl {
 		compatible = "qcom,hyp-core-ctl";
@@ -2957,7 +2678,6 @@
 #include "cape-debug.dtsi"
 #include "msm-arm-smmu-waipio.dtsi"
 #include "cape-dma-heaps.dtsi"
-#include "cape-gpu.dtsi"
 #include "cape-thermal.dtsi"
 #include "cape-usb.dtsi"
 #include "cape-pcie.dtsi"
@@ -2969,52 +2689,10 @@
 	status = "ok";
 };
 
-&qupv3_se20_4uart {
-	status = "ok";
-};
-
 &qupv3_se5_i2c {
 	status = "ok";
-	nq@64 {
-		compatible = "rtc6226";
-		reg = <0x64>;
-		fmint-gpio = <&tlmm 44 0>;
-		vdd-supply = <&L7E>;
-		rtc6226,vdd-supply-voltage = <2800000 2800000>;
-		rtc6226,vdd-load = <15000>;
-		vio-supply = <&S10B>;
-		rtc6226,vio-supply-voltage = <1800000 1800000>;
-	};
-
 	fsa4480: fsa4480@42 {
 		compatible = "qcom,fsa4480-i2c";
 		reg = <0x42>;
-	};
-};
-
-&pcie0_rp {
-	#address-cells = <3>;
-	#size-cells = <2>;
-
-	cnss_pci: cnss_pci {
-		reg = <0 0 0 0 0>;
-		qcom,iommu-group = <&cnss_pci_iommu_group>;
-		memory-region = <&cnss_wlan_mem &cnss_pci0_iommu_region_partition>;
-
-		#address-cells = <1>;
-		#size-cells = <1>;
-
-		cnss_pci_iommu_group: cnss_pci_iommu_group {
-			qcom,iommu-msi-size = <0x1000>;
-			qcom,iommu-dma = "fastmap";
-			qcom,iommu-pagetable = "coherent";
-			qcom,iommu-faults = "stall-disable", "HUPCF", "no-CFRE",
-					    "non-fatal";
-		};
-
-		cnss_pci0_iommu_region_partition: cnss_pci0_iommu_region_partition {
-			iommu-addresses = <&cnss_pci 0x0 0x0 0x0 0x0 0xa0000000>,
-					<&cnss_pci 0x0 0x0 0xb0000000 0x0 0x50000000>;
-		};
 	};
 };

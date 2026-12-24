@@ -19,6 +19,11 @@ dtbo-y += st/sun-nfc.dtbo \
           st/kera-nfc.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_CAPE), y)
+dtbo-y += nxp/cape-nfc.dtbo
+dtbo-y += nxp/cape-nfc-qrd.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_PARROT),y)
 dtbo-y += nxp/parrot-nfc.dtbo \
           nxp/parrot-nfc-qrd.dtbo \
