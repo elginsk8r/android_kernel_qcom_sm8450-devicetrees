@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-FileCopyrightText: The LineageOS Project
+
+&qupv3_se9_i2c {
+	pinctrl-0 = <&nfc_i2c_active>;
+	pinctrl-1 = <&nfc_i2c_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	status = "okay";
+
+	nfc@8 {
+		compatible = "st,st21nfc";
+		reg = <0x08>;
+
+		pinctrl-0 = <&nfc_int_active &nfc_ctrl_default
+			     &nfc_clkreq_default>;
+		pinctrl-names = "default";
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <46 IRQ_TYPE_LEVEL_HIGH>;
+
+		clkreq-gpios = <&tlmm 35 GPIO_ACTIVE_HIGH>;
+		irq-gpios = <&tlmm 46 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&tlmm 34 GPIO_ACTIVE_HIGH>;
+
+		st,clk_pinctrl;
+	};
+};
+
+&tlmm {
+	nfc_i2c_active: nfc_i2c_active {
+		mux {
+			pins = "gpio32", "gpio33";
+			function = "qup9";
+		};
+
+		config {
+			pins = "gpio32", "gpio33";
+			drive-strength = <2>; /* 2 mA */
+			bias-disable;
+		};
+	};
+
+	nfc_i2c_sleep: nfc_i2c_sleep {
+		mux {
+			pins = "gpio32", "gpio33";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio32", "gpio33";
+			drive-strength = <2>; /* 2 mA */
+			bias-disable;
+		};
+	};
+
+	nfc_ctrl_default: nfc_ctrl_default {
+		mux {
+			pins = "gpio34";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio34";
+			drive-strength = <2>; /* 2 mA */
+			bias-disable;
+		};
+	};
+
+	nfc_clkreq_default: nfc_clkreq_default {
+		mux {
+			pins = "gpio35";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio35";
+			drive-strength = <2>; /* 2 mA */
+			bias-pull-down;
+		};
+	};
+};

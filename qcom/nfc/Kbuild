@@ -21,7 +21,7 @@ endif
 
 ifeq ($(CONFIG_ARCH_CAPE), y)
 dtbo-y += nxp/cape-nfc.dtbo
-dtbo-y += nxp/cape-nfc-qrd.dtbo
+dtbo-y += st/cape-nfc-ingot.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_PARROT),y)
