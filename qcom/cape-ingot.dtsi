@@ -10,10 +10,6 @@
 #include "waipio-pm8010-spmi.dtsi"
 #include "waipio-thermal-overlay.dtsi"
 
-#include "audio/cape-audio-ingot.dtsi"
-#include "camera/cape-camera-sensor-ingot.dtsi"
-#include "display/display/cape-sde-display-ingot.dtsi"
-
 &L6B {
 	regulator-always-on;
 	regulator-boot-on;

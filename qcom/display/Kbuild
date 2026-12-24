@@ -91,7 +91,7 @@ endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_CAPE) += display/cape-sde.dtbo \
-		display/cape-sde-display-qrd-overlay.dtbo
+		display/cape-sde-display-ingot-overlay.dtbo
 endif
 
 always-y    := $(dtb-y) $(dtbo-y)
