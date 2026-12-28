@@ -39,6 +39,10 @@
 &firmware {
 	android {
 		/delete-node/ fstab;
+		vbmeta {
+			compatible = "android,vbmeta";
+			parts = "vbmeta,boot,system,vendor,dtbo,recovery";
+		};
 	};
 };
 
